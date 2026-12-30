@@ -9,4 +9,6 @@
 
 站点基于 Jekyll，通过 GitHub Pages 自动发布。网页版入口：[https://beyose.github.io/edudesk-web/](https://beyose.github.io/edudesk-web/)
 
+更新条目的编写与压缩规范见：[docs/更新条目编写规范.md](docs/更新条目编写规范.md)
+
 > 模板来自 Hux / BY 的开源 Jekyll 主题，遵循 MIT 许可证，详见 [LICENSE](LICENSE)。
