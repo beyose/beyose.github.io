@@ -1,0 +1,23 @@
+{% for post in include.posts %}
+{% assign ed_branches = '' %}
+{% if post.tags contains 'Windows' %}{% assign ed_branches = ed_branches | append: 'windows ' %}{% endif %}
+{% if post.tags contains 'macOS' %}{% assign ed_branches = ed_branches | append: 'macos ' %}{% endif %}
+{% if post.tags contains '安卓' %}{% assign ed_branches = ed_branches | append: 'android ' %}{% endif %}
+<div class="post-preview ed-update-item" data-branches="{{ ed_branches | strip }}">
+    <a href="{{ post.url | prepend: site.baseurl }}">
+        <h2 class="post-title">{{ post.title }}</h2>
+        {% if post.subtitle %}<h3 class="post-subtitle">{{ post.subtitle }}</h3>{% endif %}
+    </a>
+    <p class="ed-meta">
+        {% if post.version %}版本：{{ post.version }} · {% endif %}
+        发布日期：{% if post.release_date %}{{ post.release_date }}{% else %}{{ post.date | date: "%Y-%m-%d" }}{% endif %}
+    </p>
+    <div class="ed-tag-row">
+        {% for tag in post.tags %}
+        <a class="ed-tag" href="{{ site.baseurl }}/2-tags/#{{ tag }}">{{ tag }}</a>
+        {% endfor %}
+    </div>
+    <a class="ed-readmore" href="{{ post.url | prepend: site.baseurl }}">查看详情 →</a>
+</div>
+<hr>
+{% endfor %}

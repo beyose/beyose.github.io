@@ -1,0 +1,20 @@
+---
+layout: page
+title: "安卓版"
+description: "当前版本 v0.728 · 平板 + 手机"
+permalink: /android/
+header-img: "img/post-bg-desk.jpg"
+---
+
+<div class="ed-branch-head">
+    <h2>安卓版更新记录</h2>
+    <p>适用于平板与手机，当前版本 v0.728；同一安装包会自动适配平板和手机界面。以下为 4 批更新记录，按时间从新到旧排列。</p>
+    <div class="ed-actions">
+        <a class="ed-btn" href="{{ site.baseurl }}/1-resources/#android">安卓版使用帮助</a>
+        <a class="ed-btn" href="{{ site.baseurl }}/#updates">查看全部更新</a>
+        <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+    </div>
+</div>
+
+{% assign ed_android_posts = site.tags['安卓'] | sort: 'sort_order' | reverse %}
+{% include ed-post-list.html posts=ed_android_posts %}

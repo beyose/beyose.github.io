@@ -1,180 +1,90 @@
 ---
 layout: page
-title: "Resources"
-description: "学习三叶语超级简单"
+title: "使用帮助"
+description: "Windows / macOS / 安卓 / 网页版的使用说明"
 header-img: "img/post-bg-rwd.jpg"
 ---
 
-<!-- Language Selector -->
-<!-- <select class="sel-lang" onchange= "onLanChange(this.options[this.options.selectedIndex].value)">
-    <option value="0" selected> 中文 Chinese </option>
-    <option value="1"> 英文 English </option>
-</select> -->
+<div class="ed-post-container ed-help-page">
+<p class="ed-lead">按分支查看使用帮助：点击标题可展开或收起具体条目。</p>
+<nav class="ed-quick-links" aria-label="使用帮助目录">
+  <a href="#windows">Windows 电脑版</a>
+  <a href="#macos">macOS 电脑版</a>
+  <a href="#android">安卓版</a>
+  <a href="#web">网页版</a>
+</nav>
 
-<!-- Chinese Version -->
-<div class="zh post-container">
+<section id="windows" class="ed-help-section">
+  <h2>Windows 电脑版使用帮助</h2>
+  <p class="ed-help-note">适用于 Windows 桌面端 · 当前版本 v0.806</p>
+  <p><a class="ed-btn" href="{{ site.baseurl }}/windows/">查看 Windows 更新记录 →</a></p>
+  <details class="ed-help-topic" open><summary>打开与登录</summary><ul><li>双击 EduDesk_v&lt;版本&gt;.exe 打开；免安装，整个文件夹拷到别的电脑也能用。</li><li>窗口纯白时改双击「启动-兼容模式.bat」。</li><li>教师配课表、名单需扫码登录 ERP；登录一次会记住，关掉软件不用重扫。</li></ul></details>
+<details class="ed-help-topic"><summary>学员名单</summary><ul><li>路径：左侧「学员情况」→ 右上「同步名单」。</li><li>也可「导入」CSV，或用备份 JSON 恢复。</li><li>点「导出」→「导出学员名单 CSV」，用 Excel 看或改。</li></ul></details>
+<details class="ed-help-topic"><summary>教师配课表</summary><ul><li>路径：左侧「教师配课表」→ 打开 ERP 教师配课表页并登录。</li><li>回到总览点「同步课表」拉当前显示月份的范围；需要补抓历年课时点「同步近一年课表」，按今天所在月份抓最近 12 个月（不随月历翻页），课程写进本地。</li></ul></details>
+<details class="ed-help-topic"><summary>教材库与课本预览</summary><ul><li>快速导入：设置 → 教材 → 教材库 → 点「选择压缩包」→ 选中教材库 zip（如 化学教材库2.zip，末尾数字只作版本号，不写入文件夹名）→ 点「确定」，识别成功后自动导入并挂载。</li><li>支持整包或单科裁剪包：化学版、物理版都能识别（后续数学等其他学科已预留接口）；包内人教 / 鲁教等版本、化学课程标准、旧名「活页课本」、旧目录名「教材库」以及带外层包装目录的压缩包均可自动归位。</li><li>识别规则：自动按学科与版本建立规范目录（如 人教版化学教材 / 鲁教版化学教材 / 化学课程标准 / 人教版化学活页课本；单科裁剪包同样落到对应学科目录）。</li><li>导入策略：同名文件覆盖、教材库内其他文件保留；完成后自动重新扫描并挂载，不用再手动点「重新扫描」。</li><li>手动放置：也可直接把 PDF 或活页课本文件夹放进教材库对应目录（一级目录），再点课本预览右上角「重新扫描」；想回到默认目录在 设置 → 教材 → 教材库 点「恢复默认」。</li><li>文件夹按「版本 + 科目」命名（如「人教版化学教材」「鲁教版物理教材」）；切换科目后只显示当前科目的教材。</li><li>备课：左侧「课本预览」→ 顶栏点版本切换按钮（【人教版】/【鲁教版】，化学版另有【课程标准】）→ 下拉选册次，输入页码或点右侧章节直达。首次打开或切到新版本时，人教版 / 鲁教版默认打开高中化学必修第一册，课程标准默认打开普通高中；同一版本内仍恢复上次读到的册次与页码。</li><li>元素周期表方向：人教版高中 5 册为横版；鲁教版高中 5 册里放在竖版页内的横排元素周期表会自动转正显示，方向与人教版一致。</li><li>名词检索高亮：同页有明确定义句时，整句铺淡蓝底色并给术语加描边（如分散系、胶体、氨、蒸馏）；没有定义句才回退到词语高亮，标题和零散词不会冒充定义。</li><li>某版本文件夹缺失时，该版本按钮会显示为虚线，点击会提示该把教材放进哪个文件夹，不影响其他版本正常预览。</li><li>章节目录：人教、鲁教、初中、高中各册及化学课程标准（义教 25 条 / 高中 26 条）都能点章节直达，切换版本或科目后立即刷新。</li><li>侧栏页签：仅带附录名词索引的人教版化学显示「名词检索」，鲁教版与课程标准自动隐藏；「搜索」只在有文字层的册次显示，扫描版（义教课标）自动隐藏；切换版本或册次时同步刷新，并自动退回可用的「目录」页签。</li><li>页码与缩放：页码只保留上一页 / 当前页 / 总页数 / 下一页（键盘仍支持 Home / End）；当前页与总页数统一字体、字重、行高与基线。顶栏缩放支持「适应」+ 75%～1000%（固定档 75/100/125/150/200/250/300/400/500/750/1000），Ctrl+滚轮 / Ctrl + - 仍按 5% 微调。</li><li>活页课本自动导入：左侧「活页课本」打开化学课本时，会从「教材库 → 人教版化学教材」自动取对应 PDF，不用手动选文件。</li><li>标注：顶部工具选「高亮」或「墨迹」，撤销、清空也在同一排。</li></ul></details>
+<details class="ed-help-topic"><summary>活页课本</summary><ul><li>路径：左侧「教材 → 活页课本」→ 直接打开化学书桌。</li><li>点课本封面（或下方小纸条）打开这一册；书里发光的图是活页，点一下翻开互动实验。</li><li>把活页课本文件夹放进教材库即可使用（旧名「活页课本」也识别）；也可以用「选择压缩包」一键导入，没有该文件夹时活页页会直接提示应放到哪个路径。</li><li>裁剪版活页会自动只显示当前学科的课本（如化学书桌只有化学）；整包解压多出一层包装目录（如 化学教材库2/人教版化学活页课本）也能识别，或直接选择 化学教材库2 文件夹作为教材库。</li><li>点击左侧「活页课本」图标后会立即显示与活页内置样式一致的打开提示（翻转书页 +「正在翻开书本…」），书本真正画好后才收起，中间不再白一下；外部系统仍使用通用加载页。</li></ul></details>
+<details class="ed-help-topic"><summary>教学演示</summary><ul><li>左侧栏「教学演示」四个入口：晶体结构、三维分子、元素周期表、知识库；课本预览在「教材」组。</li><li>知识库（标题显示「知识库(建设中)」）：中高考化学思维导图 / 知识卡片 / 价类二维图 / 有机转化网络；顶部左侧依次为标题、中考 / 高考 / 自定义与导图 / 卡片切换按钮，自定义支持导入 md、txt、json 文件。</li><li>晶体结构与三维分子可旋转、放大；三维分子能测键长键角（2 个点测键长，3 个点测键角，第 2 个是顶点）。</li><li>晶体结构右上角「投影选择」可一键切到体对角线 / 正视图 / 俯视图 / 侧视图：点选即暂停旋转并自动切到正交投影；点「默认」、拖动画面或重置视角可恢复自由视角。</li><li>晶体结构可切到「线稿晶体」：按试卷风格展示线稿晶胞，支持实线 / 虚线、尺寸标注、自定义晶体与导出组合图。</li><li>线稿晶体：预览区滚轮缩放、双击复位；配位数点选后默认只勾选最近邻原子，可再次点击关闭；深色模式下只有中间上下两个线稿纸面卡片变为稍暗的浅灰，导出始终是白底。</li><li>各演示页与线稿设置里的滑块样式已统一：蓝色进度表示当前已走过的位置。</li><li>晶胞模型与堆垛模型都可勾选「均摊切开晶胞」和「显示相邻晶胞」：两者互相独立，可只切开、只显示相邻晶胞，或同时开启；显示相邻晶胞为 2×2×2 超胞。</li><li>三维分子左侧三个场景：模型库（52 个分子，按结构归类并用右侧切换菜单选择同分异构 / 构象 / 对映体）、分子形状（价层电子对 · 杂化）、电子云（s / p / d 轨道）。</li><li>演示页顶栏三个按钮：重置视角、播放 / 暂停动画、全屏显示 / 退出全屏（两种状态固定 4 个字，按钮宽度一致；进入全屏后按钮变为「退出全屏」，按 Esc 也可退出）。</li><li>立体元素周期表入场动画：先出现元素周期表平面，再按列 / 行长出不同半径的原子球，更符合「先看到表、再比较半径」的观察顺序。</li><li>模型右上角的悬浮窗放显示设置：模型库是球棍 / 填充 / 线框 + 测量 / 共面，分子形状与电子云是各自的显示项。</li><li>元素周期表顶部有五种视图：立体（默认第一项）、分类、电子、电离能、电负性。</li><li>立体视图：左侧栏可选原子半径（球体大小）/ 第一电离能 / 电负性 / 电子层数 / 最外层电子数，可看变化规律，并抽出一排（周期）或一列（族）单独对比；右上角可勾选只看主族 / 隐藏稀有气体 / 只保留短周期 / 合并镧系和锕系。支持旋转缩放、点击看详情。</li><li>平面视图：第三行「常见化合价」按价态从低到高排序，超过 4 项时把 +n / -n 合并为 ±n。「电负性 / 电离能」视图上方有折线缩略图，点击放大后可拖动水平线比较大小。</li><li>数据口径：相对原子质量最多保留 3 位小数，气体密度用 g/L；原子半径 1–18 号按人教版必修第一册，19 号以后沿用通用数据。电负性视图右上角勾选「电负性教材取整值」可切换为人教版选择性必修2 的主族取值。Pd（钯）最外层电子数为 0，选中时会提示「5s 空，最外有电子层为 n=4（18e，次外层）」。</li></ul></details>
+<details class="ed-help-topic"><summary>外部系统与我的系统</summary><ul><li>添加：设置 → 外部系统 → 填写名称、网址（或选本地 HTML）→ 点「保存」，弹窗会自动关闭。</li><li>修改 / 删除：已添加的每一项右侧有「编辑」「删除」按钮；点「编辑」可改名称、网址和图标，保存后即时生效。</li><li>侧栏从左到右分四组：本地（总览 / 学员情况 / 高中工作台 / 教师配课表）、教材（寒春 / 暑秋 / 课本预览 / 活页课本）、教学演示（晶体结构 / 三维分子 / 元素周期表 / 知识库）、我的系统（默认有「理见科学」，会跟随科目切换到化学 / 物理页面，自己添加的外部入口也排在这组）；原「金山文档」入口已移除。</li></ul></details>
+<details class="ed-help-topic"><summary>提示与进度</summary><ul><li>所有提示固定在顶栏中间，一行左右并排：蓝底那条是正在跑的（如「同步记录 12 月 查询中 19%」），白底虚线的是排队，绿 / 橙的是结果（已保存 / 已同步 / 下载）。</li><li>范围只写到月（「12 月」「11–12 月」），具体日期在卡片里看。</li><li>课表、排调课记录、名单同时点不会打架：按点击顺序排队，一次跑一个，其余标「排队中」；同步结束时进度条直接撤掉，只留一句结果。</li><li>一行最多 4 个任务 + 2 条结果，多了折成「还有 N 条」；同一句话已写在屏幕上时，鼠标停上去不会再弹一次。</li></ul></details>
+<details class="ed-help-topic"><summary>界面与缩放</summary><ul><li>设置：左侧栏最下方的齿轮。</li><li>缩放：顶栏「− / +」或设置里「界面缩放」（50%–200%）；每次按 5% 调整，单击百分比回到当前屏幕的自动推荐值，双击百分比可直接输入比例。</li><li>浅色 / 深色：顶栏太阳 / 月亮图标，全局生效——所有演示页跟着一起变，演示页自己不再单独切换。</li></ul></details>
+<details class="ed-help-topic"><summary>备份与恢复</summary><ul><li>导出：设置 → 数据 → 「导出 JSON 备份（全量）」，含名单、课表、待办、布局。</li><li>恢复：同一位置「导入 JSON」，选之前导出的备份文件。</li><li>CSV 只含学员名单，不能代替 JSON 备份。</li></ul></details>
+<details class="ed-help-topic"><summary>科目切换</summary><ul><li>设置 → 身份 → 科目：可手动切换化学版 / 物理版，界面会按新科目刷新；未识别出科目时在这里手动选择即可。</li><li>登录课表或高中工作台后，会根据教师任教科目自动识别（实验C → 化学、实验P → 物理）；登录成功提示会显示教师名字和科目。</li><li>切换科目只隐藏/挂载对应页面和教材目录，学员名单、课表、成绩、待办、课本标注都保留。</li></ul></details>
+<details class="ed-help-topic"><summary>常见问题</summary><ul><li>窗口纯白：用「启动-兼容模式.bat」。</li><li>名单 / 课表突然空了：多半是缓存被清，用备份 JSON 恢复后再同步一次。</li><li>换电脑：把整个程序文件夹拷过去（含 data 文件夹）。</li></ul></details>
+</section>
 
-    <!--copied from markdown -->
-    <blockquote><p>每天只要15分钟，一个月就能掌握<br>
-    学一点儿是一点儿，不用也不会忘</p></blockquote>
+<section id="macos" class="ed-help-section">
+  <h2>macOS 电脑版使用帮助</h2>
+  <p class="ed-help-note">适用于 macOS 桌面端 · 当前版本 v0.806</p>
+  <p><a class="ed-btn" href="{{ site.baseurl }}/macos/">查看 macOS 更新记录 →</a></p>
+  <details class="ed-help-topic" open><summary>打开与登录</summary><ul><li>双击 EduDesk.app 打开；升级时替换整个 .app，不需要安装 Python 或浏览器运行环境。</li><li>首次打开若被系统拦截，在「系统设置 → 隐私与安全性」里点「仍要打开」。</li><li>教师配课表、名单需扫码登录 ERP；登录一次会记住，关掉软件不用重扫。</li></ul></details>
+<details class="ed-help-topic"><summary>学员名单</summary><ul><li>路径：左侧「学员情况」→ 右上「同步名单」。</li><li>也可「导入」CSV，或用备份 JSON 恢复。</li><li>点「导出」→「导出学员名单 CSV」，用 Excel 看或改。</li></ul></details>
+<details class="ed-help-topic"><summary>教师配课表</summary><ul><li>路径：左侧「教师配课表」→ 打开 ERP 教师配课表页并登录。</li><li>回到总览点「同步课表」拉当前显示月份的范围；需要补抓历年课时点「同步近一年课表」，按今天所在月份抓最近 12 个月（不随月历翻页），课程写进本地。</li></ul></details>
+<details class="ed-help-topic"><summary>教材库与课本预览</summary><ul><li>快速导入：设置 → 教材 → 教材库 → 点「选择压缩包」→ 选中教材库 zip（如 化学教材库2.zip，末尾数字只作版本号，不写入文件夹名）→ 点「确定」，识别成功后自动导入并挂载。</li><li>支持整包或单科裁剪包：化学版、物理版都能识别（后续数学等其他学科已预留接口）；包内人教 / 鲁教等版本、化学课程标准、旧名「活页课本」、旧目录名「教材库」以及带外层包装目录的压缩包均可自动归位。</li><li>识别规则：自动按学科与版本建立规范目录（如 人教版化学教材 / 鲁教版化学教材 / 化学课程标准 / 人教版化学活页课本；单科裁剪包同样落到对应学科目录）。</li><li>导入策略：同名文件覆盖、教材库内其他文件保留；完成后自动重新扫描并挂载，不用再手动点「重新扫描」。</li><li>手动放置：也可直接把 PDF 或活页课本文件夹放进教材库对应目录（一级目录），再点课本预览右上角「重新扫描」；想回到默认目录在 设置 → 教材 → 教材库 点「恢复默认」。</li><li>文件夹按「版本 + 科目」命名（如「人教版化学教材」「鲁教版物理教材」）；切换科目后只显示当前科目的教材。</li><li>备课：左侧「课本预览」→ 顶栏点版本切换按钮（【人教版】/【鲁教版】，化学版另有【课程标准】）→ 下拉选册次，输入页码或点右侧章节直达。首次打开或切到新版本时，人教版 / 鲁教版默认打开高中化学必修第一册，课程标准默认打开普通高中；同一版本内仍恢复上次读到的册次与页码。</li><li>元素周期表方向：人教版高中 5 册为横版；鲁教版高中 5 册里放在竖版页内的横排元素周期表会自动转正显示，方向与人教版一致。</li><li>名词检索高亮：同页有明确定义句时，整句铺淡蓝底色并给术语加描边（如分散系、胶体、氨、蒸馏）；没有定义句才回退到词语高亮，标题和零散词不会冒充定义。</li><li>某版本文件夹缺失时，该版本按钮会显示为虚线，点击会提示该把教材放进哪个文件夹，不影响其他版本正常预览。</li><li>章节目录：人教、鲁教、初中、高中各册及化学课程标准（义教 25 条 / 高中 26 条）都能点章节直达，切换版本或科目后立即刷新。</li><li>侧栏页签：仅带附录名词索引的人教版化学显示「名词检索」，鲁教版与课程标准自动隐藏；「搜索」只在有文字层的册次显示，扫描版（义教课标）自动隐藏；切换版本或册次时同步刷新，并自动退回可用的「目录」页签。</li><li>页码与缩放：页码只保留上一页 / 当前页 / 总页数 / 下一页（键盘仍支持 Home / End）；当前页与总页数统一字体、字重、行高与基线。顶栏缩放支持「适应」+ 75%～1000%（固定档 75/100/125/150/200/250/300/400/500/750/1000），Ctrl+滚轮 / Ctrl + - 仍按 5% 微调。</li><li>活页课本自动导入：左侧「活页课本」打开化学课本时，会从「教材库 → 人教版化学教材」自动取对应 PDF，不用手动选文件。</li><li>标注：顶部工具选「高亮」或「墨迹」，撤销、清空也在同一排。</li></ul></details>
+<details class="ed-help-topic"><summary>活页课本</summary><ul><li>路径：左侧「教材 → 活页课本」→ 直接打开化学书桌。</li><li>点课本封面（或下方小纸条）打开这一册；书里发光的图是活页，点一下翻开互动实验。</li><li>把活页课本文件夹放进教材库即可使用（旧名「活页课本」也识别）；也可以用「选择压缩包」一键导入，没有该文件夹时活页页会直接提示应放到哪个路径。</li><li>裁剪版活页会自动只显示当前学科的课本（如化学书桌只有化学）；整包解压多出一层包装目录（如 化学教材库2/人教版化学活页课本）也能识别，或直接选择 化学教材库2 文件夹作为教材库。</li><li>点击左侧「活页课本」图标后会立即显示与活页内置样式一致的打开提示（翻转书页 +「正在翻开书本…」），书本真正画好后才收起，中间不再白一下；外部系统仍使用通用加载页。</li></ul></details>
+<details class="ed-help-topic"><summary>教学演示</summary><ul><li>左侧栏「教学演示」四个入口：晶体结构、三维分子、元素周期表、知识库；课本预览在「教材」组。</li><li>知识库（标题显示「知识库(建设中)」）：中高考化学思维导图 / 知识卡片 / 价类二维图 / 有机转化网络；顶部左侧依次为标题、中考 / 高考 / 自定义与导图 / 卡片切换按钮，自定义支持导入 md、txt、json 文件。</li><li>晶体结构与三维分子可旋转、放大；三维分子能测键长键角（2 个点测键长，3 个点测键角，第 2 个是顶点）。</li><li>晶体结构右上角「投影选择」可一键切到体对角线 / 正视图 / 俯视图 / 侧视图：点选即暂停旋转并自动切到正交投影；点「默认」、拖动画面或重置视角可恢复自由视角。</li><li>晶体结构可切到「线稿晶体」：按试卷风格展示线稿晶胞，支持实线 / 虚线、尺寸标注、自定义晶体与导出组合图。</li><li>线稿晶体：预览区滚轮缩放、双击复位；配位数点选后默认只勾选最近邻原子，可再次点击关闭；深色模式下只有中间上下两个线稿纸面卡片变为稍暗的浅灰，导出始终是白底。</li><li>各演示页与线稿设置里的滑块样式已统一：蓝色进度表示当前已走过的位置。</li><li>晶胞模型与堆垛模型都可勾选「均摊切开晶胞」和「显示相邻晶胞」：两者互相独立，可只切开、只显示相邻晶胞，或同时开启；显示相邻晶胞为 2×2×2 超胞。</li><li>三维分子左侧三个场景：模型库（52 个分子，按结构归类并用右侧切换菜单选择同分异构 / 构象 / 对映体）、分子形状（价层电子对 · 杂化）、电子云（s / p / d 轨道）。</li><li>演示页顶栏三个按钮：重置视角、播放 / 暂停动画、全屏显示 / 退出全屏（两种状态固定 4 个字，按钮宽度一致；进入全屏后按钮变为「退出全屏」，按 Esc 也可退出）。</li><li>立体元素周期表入场动画：先出现元素周期表平面，再按列 / 行长出不同半径的原子球，更符合「先看到表、再比较半径」的观察顺序。</li><li>模型右上角的悬浮窗放显示设置：模型库是球棍 / 填充 / 线框 + 测量 / 共面，分子形状与电子云是各自的显示项。</li><li>元素周期表顶部有五种视图：立体（默认第一项）、分类、电子、电离能、电负性。</li><li>立体视图：左侧栏可选原子半径（球体大小）/ 第一电离能 / 电负性 / 电子层数 / 最外层电子数，可看变化规律，并抽出一排（周期）或一列（族）单独对比；右上角可勾选只看主族 / 隐藏稀有气体 / 只保留短周期 / 合并镧系和锕系。支持旋转缩放、点击看详情。</li><li>平面视图：第三行「常见化合价」按价态从低到高排序，超过 4 项时把 +n / -n 合并为 ±n。「电负性 / 电离能」视图上方有折线缩略图，点击放大后可拖动水平线比较大小。</li><li>数据口径：相对原子质量最多保留 3 位小数，气体密度用 g/L；原子半径 1–18 号按人教版必修第一册，19 号以后沿用通用数据。电负性视图右上角勾选「电负性教材取整值」可切换为人教版选择性必修2 的主族取值。Pd（钯）最外层电子数为 0，选中时会提示「5s 空，最外有电子层为 n=4（18e，次外层）」。</li></ul></details>
+<details class="ed-help-topic"><summary>外部系统与我的系统</summary><ul><li>添加：设置 → 外部系统 → 填写名称、网址（或选本地 HTML）→ 点「保存」，弹窗会自动关闭。</li><li>修改 / 删除：已添加的每一项右侧有「编辑」「删除」按钮；点「编辑」可改名称、网址和图标，保存后即时生效。</li><li>侧栏从左到右分四组：本地（总览 / 学员情况 / 高中工作台 / 教师配课表）、教材（寒春 / 暑秋 / 课本预览 / 活页课本）、教学演示（晶体结构 / 三维分子 / 元素周期表 / 知识库）、我的系统（默认有「理见科学」，会跟随科目切换到化学 / 物理页面，自己添加的外部入口也排在这组）；原「金山文档」入口已移除。</li></ul></details>
+<details class="ed-help-topic"><summary>提示与进度</summary><ul><li>所有提示固定在顶栏中间，一行左右并排：蓝底那条是正在跑的（如「同步记录 12 月 查询中 19%」），白底虚线的是排队，绿 / 橙的是结果（已保存 / 已同步 / 下载）。</li><li>范围只写到月（「12 月」「11–12 月」），具体日期在卡片里看。</li><li>课表、排调课记录、名单同时点不会打架：按点击顺序排队，一次跑一个，其余标「排队中」；同步结束时进度条直接撤掉，只留一句结果。</li><li>一行最多 4 个任务 + 2 条结果，多了折成「还有 N 条」；同一句话已写在屏幕上时，鼠标停上去不会再弹一次。</li></ul></details>
+<details class="ed-help-topic"><summary>界面与缩放</summary><ul><li>设置：左侧栏最下方的齿轮。</li><li>缩放：顶栏「− / +」或设置里「界面缩放」（50%–200%）；每次按 5% 调整，单击百分比回到当前屏幕的自动推荐值，双击百分比可直接输入比例。</li><li>浅色 / 深色：顶栏太阳 / 月亮图标，全局生效——所有演示页跟着一起变，演示页自己不再单独切换。</li></ul></details>
+<details class="ed-help-topic"><summary>备份与恢复</summary><ul><li>导出：设置 → 数据 → 「导出 JSON 备份（全量）」，含名单、课表、待办、布局。</li><li>恢复：同一位置「导入 JSON」，选之前导出的备份文件。</li><li>CSV 只含学员名单，不能代替 JSON 备份。</li></ul></details>
+<details class="ed-help-topic"><summary>科目切换</summary><ul><li>设置 → 身份 → 科目：可手动切换化学版 / 物理版，界面会按新科目刷新；未识别出科目时在这里手动选择即可。</li><li>登录课表或高中工作台后，会根据教师任教科目自动识别（实验C → 化学、实验P → 物理）；登录成功提示会显示教师名字和科目。</li><li>切换科目只隐藏/挂载对应页面和教材目录，学员名单、课表、成绩、待办、课本标注都保留。</li></ul></details>
+<details class="ed-help-topic"><summary>常见问题</summary><ul><li>页面空白或一直转圈：退出并重新打开 EduDesk.app；外部系统打不开时检查网络或先重试当前标签页。</li><li>名单 / 课表突然空了：多半是缓存被清，用备份 JSON 恢复后再同步一次。</li><li>换电脑：用「导出 JSON 备份（全量）」迁移数据；教材库默认在 ~/Documents/EduDesk 化学教材库（旧「EduDesk 教材库」仍兼容），可另行拷贝。</li></ul></details>
+</section>
 
-    <p>这里是三叶语学习的相关资料（持续更新中，请常来看看）。</p>
+<section id="android" class="ed-help-section">
+  <h2>安卓版使用帮助</h2>
+  <p class="ed-help-note">适用于平板与手机 · 当前版本 v0.728</p>
+  <p><a class="ed-btn" href="{{ site.baseurl }}/android/">查看安卓版更新记录 →</a></p>
+  <details class="ed-help-topic" open><summary>安装与启动</summary><ul><li>把安装包发到平板或手机的「下载」里，在文件管理里点开它，选择「应用安装器」→「继续安装」。</li><li>直接覆盖安装不会丢数据（名单、成绩、周计划、课堂记录、课表都还在）；卸载应用会清掉这些数据。</li><li>平板和手机会自动适配界面，也可以在 设置 → 外观 → 布局模式 里手动选「平板」或「手机」。</li></ul></details>
+<details class="ed-help-topic"><summary>总览与课表</summary><ul><li>打开应用先看到「总览」：本周课时、在读学员、倒数日、番茄钟、课量统计、排调课记录、待办和课表月历都在这一页。</li><li>第一次用：先在侧栏打开「教师配课表」登录，再回总览点「同步课表」；想补之前的课时，点「同步近一年课表」。</li><li>自动同步：设置 → 同步 里打开后，回到应用且到时间会自动更新课表；同步时请留在应用里不要切走。</li><li>排调课记录点「同步记录」获取；月历里点某一天可以看当天的课。</li><li>不想被别人看到总览内容时，去 设置 → 外观 打开「总览隐私保护」，之后一进总览就是遮罩，点「退出隐私保护模式」可恢复；其它页面不受影响。</li><li>总览右上角还有一个“眼睛”图标，直接点它也能开关总览隐私保护，不用每次都跑设置。</li><li>想换总览的卡片摆法：设置 → 更多设置 → 总览布局预设，平时选「默认」；「管理者」会把待办放大、排调课记录缩小，并隐藏排调课记录的「同步记录」按钮，排调课记录里只列本人任课的申请单。</li><li>如果用的是管理者账号：同步课表前会先按老师姓名筛选；可在 设置 → 更多设置 → 管理者教师筛选 里填写要看的老师姓名，留空就按当前登录老师来。</li></ul></details>
+<details class="ed-help-topic"><summary>学员情况</summary><ul><li>路径：侧栏「学员情况」→ 右上角「同步名单」，选好时间范围后从课表里汇总一对一的学员（已经填过的成绩、课时、备注不会被冲掉）。</li><li>上方是学员数、课时完成率、平均成绩、优秀率、需关注人数；可以按全部 / 需关注 / 优秀筛选。</li><li>右边可以填计划课时、已完成课时、最近成绩、较上次、作业提交、掌握度、状态、当前章节和备注，填完记得点「保存」。</li><li>详情下面有四个小页：成绩趋势（看走势）、知识点掌握度、周计划（按周添加/编辑/删除）、课堂记录（记一节课：日期、学员、课题、出勤、作业提交、课堂氛围、备注）。</li><li>这些内容只存在本机，不会上传，也不会同步到外部系统。</li></ul></details>
+<details class="ed-help-topic"><summary>课本预览与活页课本</summary><ul><li>课本预览里已经装好人教版化学教材 7 册和化学课程标准 2 份，不联网也能打开。</li><li>课本顶部可以换册次、调缩放、返回上一页；扫描版课本没有搜索。</li><li>活页课本也自带在应用里，打开就是书桌首页，和内置教材自动对应；点「继续上次」或「接着学」能回到上次看到的地方。</li><li>课本只能看不能改：这一版不支持在课本上做标注或保存笔记，也不提供备份导出和导入。</li></ul></details>
+<details class="ed-help-topic"><summary>教学演示与外部链接</summary><ul><li>教学演示有四个：晶体结构、三维分子、元素周期表、知识库；都可以双指缩放，也可以用顶栏的按钮调大小。</li><li>手机上看演示页会自动横屏；如果没转过去，按提示把手机横过来就行。</li><li>外部链接：高中工作台、教师配课表、寒春教材、暑秋教材，以及「我的系统」里的理见科学。页面默认 80% 显示，可以用顶栏 − / ＋ 每次调 5%，点两下百分比可以直接输数字。</li><li>设置 → 外部链接 里只留寒春教材、暑秋教材两个地址可以改；改完点保存，留空保存会恢复默认。高中工作台、教师配课表、活页课本的地址固定，不再提供修改。</li><li>在 设置 → 外部链接 → 管理外部链接（或侧栏底部「理见科学」）里，能改「理见科学」的名字和网址；它的图标和电脑版一样。自己添加的常用网站也能在这里添加、修改、删除，最多 12 个。</li></ul></details>
+<details class="ed-help-topic"><summary>设置</summary><ul><li>身份：看当前老师是谁、教什么科目；点「退出登录」会清掉外部系统的登录状态（本机数据不删），之后需要重新扫码登录。</li><li>外观：深浅色、界面大小 4 档（85% / 100% / 115% / 130%）、平板/手机布局、总览隐私保护、恢复默认。</li><li>同步：自动同步开关、统一或分别设置间隔、同步间隔、同步近一年课表。</li><li>关于：版本号、打包时间、版本更新记录、使用帮助、版权声明。</li><li>更多设置：改顶部头像、选总览布局（默认 / 管理者）、填管理者教师筛选、设教室转换规则、看和清缓存。</li></ul></details>
+<details class="ed-help-topic"><summary>常见问题</summary><ul><li>外部页面要登录或扫码：先打开「教师配课表」或对应页面扫码登录，登录过一次会记住。</li><li>没网能用什么：总览、学员情况、课本预览、活页课本和四个演示页都能用；外部链接和同步课表要联网。</li><li>数据存在哪：都在本机应用里，这一版没有云同步，也不能备份导出或导入，卸载前请留意。</li><li>装上后看着没变化：确认装的是新的安装包，直接覆盖安装后重新打开即可。</li></ul></details>
+</section>
 
-
-    <p></p>
-        
-<h3 id="toc_0">手册类</h3>
-
-<ul>
-<li><a href="{{site.baseurl}}/2018/12/10/三叶语简介">三叶语简介</a></li>
-<li><a href="{{site.baseurl}}/2019/01/11/三叶语概述">三叶语概述</a></li>
-<li><a href="{{site.baseurl}}/2019/09/22/三叶语详解语音">三叶语详解（一 语音）</a></li>
-<li>三叶语详解（二 词汇）</li>
-<li>三叶语详解（三 语法）</li>
-</ul>
-
-<h3 id="toc_1">教程类</h3>
-
-<ul>
-<li>十分钟掌握三叶语字母和读音（<a href="{{site.baseurl}}/files/三叶语-语音.pdf">中文</a>，English）</li>
-<li>一小时掌握三叶语单词结构和基础单词</li>
-<li>半小时掌握三叶语语法和简单语句</li>
-<li>阅读材料</li>
-<li>Memrise教程</li>
-</ul>
-
-<h3 id="toc_2">词典类</h3>
-
-<ul>
-<li><a href="https://github.com/klovien/klovien.github.io/wiki">三叶语维基词典</a></li>
-<li><a href="{{site.baseurl}}/files/三叶语词汇表_V0.6.pdf">三叶语词汇表 (V0.6)</a></li>
-</ul>
-
-<h3 id="toc_3">网站类</h3>
-
-<ul>
-<li>人造语言维基（中文）：<a href="https://yuyan.fandom.com/zh/wiki/%E4%B8%89%E5%8F%B6%E8%8D%89%E5%9B%BD%E9%99%85%E8%AF%AD">三叶草国际语</a></li>
-<li>Conlang维基 (English)：<a href="https://conlang.fandom.com/wiki/Klovien_%E4%B8%89%E5%8F%B6%E8%AF%AD">Klovien 三叶语</a></li>
-<li>百度人造语言吧：<a href="https://tieba.baidu.com/p/6009002082">三叶草国际语</a></li>
-</ul>
-
-<hr>
-
-<small> <font color="a0a9a9">
-<b>特别说明：</b>
-<li>因为三叶语的设计和词汇还在完善中，您现在学习的内容将来可能还会有少量变化，敬请理解。</li>
-<li>若不同文件存在不一致的地方，请以“详解系列”和最新版的“三叶语词汇表”为准，或咨询作者。</li>
-</font>
-<small>
-        
+<section id="web" class="ed-help-section">
+  <h2>网页版使用帮助</h2>
+  <p class="ed-help-note">浏览器直接打开，无需安装 · 教学演示站</p>
+  <div class="ed-web-inline-cta">
+    <a class="ed-btn ed-btn-primary ed-btn-lg" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开 EduDesk 网页版 →</a>
+    <span>晶体结构 · 三维分子 · 元素周期表 · 知识库</span>
+  </div>
+  <details class="ed-help-topic" open><summary>包含哪些页面</summary><ul>
+    <li>晶体结构：立体 / 线稿两种模式，可旋转、缩放与查看晶体信息。</li>
+    <li>三维分子：内置 52 个分子模型，可切换显示方式并测量键长、键角。</li>
+    <li>元素周期表：118 种元素，支持分类、电子、电离能、电负性等视图。</li>
+    <li>知识库：思维导图、知识卡片、价类二维图与有机转化网络（建设中）。</li>
+  </ul></details>
+  <details class="ed-help-topic"><summary>怎么使用</summary><ul>
+    <li>在浏览器中打开 <a href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">https://beyose.github.io/edudesk-web/</a>，点击对应卡片即可进入演示页。</li>
+    <li>首页顶栏可切换浅色 / 深色，并用「− / ＋」调节整页缩放。</li>
+    <li>各演示页顶栏可切换显示方式、缩放或全屏；手机上建议横屏使用。</li>
+    <li>网页版只提供 4 个教学演示页，不含课表、教材库、活页课本等功能。</li>
+  </ul></details>
+  <details class="ed-help-topic"><summary>版本说明</summary><ul>
+    <li>网页版没有单独的版本更新记录，当前同步主工程显示版本 v0.806。</li>
+    <li>更详细的使用说明见 <a href="{{ site.baseurl }}/web/">网页版说明页</a>。</li>
+  </ul></details>
+</section>
 </div>
-
-<!-- English Version -->
-<!-- <div class="en post-container">
-    <blockquote><p>Yet another iOS Developer. <br>
-    Yet another Life-long Student.</p></blockquote>
-
-    <p>Hi, I am <strong>Baiying Qiu</strong>，you can call me <strong>BY</strong>. I am an iOS software engineer and currently working in Xiamen</p>
-
-    <p>This is my personal blog, through making Github Pages and Jekyll.My GitHub  👉 <a href="http://github.com/qiubaiying">Github·BY</a>.</p>
-    
-    <p>I am a sports enthusiast, I like fitness, running and boxing.</p>
-
-    <h5>Talks</h5>
-
-    <ul>
-    <li><a href="https://github.com">GitHub</a></li>
-    <li><a href="http://jekyll.com.cn/">jekyll</a></li>
-    <li><a href="https://pages.github.com/">GitHub Pages</a></li>
-    <li><a href="https://qiubaiying.github.io">BY</a></li>
-    </ul>
-</div> -->
-
-<!-- Handle Language Change -->
-<script type="text/javascript">
-    // get nodes
-    var $zh = document.querySelector(".zh");
-    var $en = document.querySelector(".en");
-    var $select = document.querySelector("select");
-
-    // bind hashchange event
-    window.addEventListener('hashchange', _render);
-
-    // handle render
-    function _render(){
-        var _hash = window.location.hash;
-        // en
-        if(_hash == "#en"){
-            $select.selectedIndex = 1;
-            $en.style.display = "block";
-            $zh.style.display = "none";
-        // zh by default
-        }else{
-            // not trigger onChange, otherwise cause a loop call.
-            $select.selectedIndex = 0;
-            $zh.style.display = "block";
-            $en.style.display = "none";
-        }
-    }
-
-    // handle select change
-    function onLanChange(index){
-        if(index == 0){
-            window.location.hash = "#zh"
-        }else{
-            window.location.hash = "#en"
-        }
-    }
-
-    // init
-    _render();
-</script>
-
-
-<!-- Gitalk 评论 start  -->
-{% if site.gitalk.enable %}
-<!-- Gitalk link  -->
-<link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-<script src="https://unpkg.com/gitalk@latest/dist/gitalk.min.js"></script>
-
-<div id="gitalk-container"></div>
-    <script type="text/javascript">
-    var gitalk = new Gitalk({
-    clientID: '{{site.gitalk.clientID}}',
-    clientSecret: '{{site.gitalk.clientSecret}}',
-    repo: '{{site.gitalk.repo}}',
-    owner: '{{site.gitalk.owner}}',
-    admin: ['{{site.gitalk.admin}}'],
-    distractionFreeMode: {{site.gitalk.distractionFreeMode}},
-    id: 'resources',
-    });
-    gitalk.render('gitalk-container');
-</script>
-{% endif %}
-<!-- Gitalk end -->
-
- <!-- disqus 评论框 start  -->
-{% if site.disqus.enable %}
-
-<div class="comment">
-    <div id="disqus_thread" class="disqus-thread">
-    </div>
-</div>
-<!-- disqus 评论框 end -->
-
-<!-- disqus 公共JS代码 start (一个网页只需插入一次) -->
-<script type="text/javascript">
-    /* * * CONFIGURATION VARIABLES * * */
-    var disqus_shortname = "{{site.disqus.username}}";
-    var disqus_identifier = "{{site.disqus.username}}/{{page.url}}";
-    var disqus_url = "{{site.url}}{{page.url}}";
-
-    (function() {
-        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-    })();
-</script>
-<!-- disqus 公共JS代码 end -->
-{% endif %}
-
