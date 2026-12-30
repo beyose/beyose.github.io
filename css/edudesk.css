@@ -70,6 +70,11 @@
   line-height: 1.35;
   color: var(--ed-ink);
   font-weight: 700;
+  word-break: keep-all;
+}
+
+.intro-header .site-heading .subheading {
+  word-break: keep-all;
 }
 .ed-web-banner-text p {
   margin: 0;
@@ -487,6 +492,10 @@
   }
   .ed-web-banner-text h2 {
     font-size: 20px;
+  }
+  .intro-header .site-heading .subheading {
+    font-size: 16px;
+    line-height: 1.7;
   }
   .ed-branch-grid,
   .ed-demo-grid {
