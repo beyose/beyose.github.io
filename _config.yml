@@ -1,16 +1,16 @@
 # Site settings
 title: EduDesk
-SEOTitle: EduDesk · 更新记录与使用帮助
+SEOTitle: EduDesk · 使用帮助与版本更新
 header-img: img/post-bg-desk.jpg
-description: "EduDesk 更新记录与使用帮助，提供 Windows、macOS、安卓和网页版的使用说明与版本更新内容。"
-keyword: "EduDesk,更新记录,使用帮助,教学工具,Windows,macOS,安卓,网页版"
+description: "EduDesk 使用帮助与版本更新：Windows、macOS、安卓和网页版，每个端一份完整文档，版本记录从新到旧排列。"
+keyword: "EduDesk,使用帮助,版本更新,更新记录,教学工具,Windows,macOS,安卓,网页版"
 url: "https://beyose.github.io"
 baseurl: ""
 github_repo: "https://github.com/beyose/beyose.github.io"
 github_username: beyose
 
 # Sidebar settings
-sidebar: true
+sidebar: false
 sidebar-about-description: "面向初高中教师的教学工作台，提供 Windows、macOS、安卓与网页版。"
 
 # SNS settings
@@ -19,7 +19,7 @@ RSS: false
 # Build settings
 permalink: pretty
 paginate: 20
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
+exclude: ["less","node_modules","Gruntfile.js","package.json","README.md","docs"]
 anchorjs: true
 
 # Gems
@@ -32,7 +32,7 @@ kramdown:
   input: GFM
 
 # Featured Tags
-featured-tags: true
+featured-tags: false
 featured-condition-size: 1
 
 # Progressive Web Apps

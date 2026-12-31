@@ -1,24 +1,26 @@
 ---
 layout: page
-description: "更新记录与使用帮助 · Windows / macOS / 安卓 / 网页版"
+description: "使用帮助与版本更新 · Windows / macOS / 安卓 / 网页版"
 web_cta: true
 ---
 
+{% assign ed_desktop_count = site.data.desktop_releases | size %}
+{% assign ed_android_count = site.data.android_releases | size %}
+
 <p class="ed-home-intro">
-    这里汇总 EduDesk 各分支的版本更新与使用帮助。选择对应分支查看更新记录，或前往「使用帮助」了解具体用法。
+    这里汇总 EduDesk 各平台的使用帮助与版本更新。每个端只有一份完整文档：先看使用帮助，再按从新到旧的顺序查看全部版本记录。
 </p>
 
-<h2 class="ed-section-title" id="branches">选择分支</h2>
+<h2 class="ed-section-title" id="branches">选择平台</h2>
 <div class="ed-branch-grid">
     <div class="ed-branch-card">
         <div class="ed-card-head">
             <h3>Windows 电脑版</h3>
             <span class="ed-version">v0.806</span>
         </div>
-        <p>Windows 桌面端，支持化学 / 物理学科切换；共 9 条版本更新记录。</p>
+        <p>Windows 桌面端：使用帮助 + {{ ed_desktop_count }} 个版本批次，按从新到旧排列。</p>
         <div class="ed-card-links">
-            <a href="{{ site.baseurl }}/windows/">查看更新记录 →</a>
-            <a href="{{ site.baseurl }}/1-resources/#windows">使用帮助</a>
+            <a class="ed-card-main" href="{{ site.baseurl }}/windows/">查看完整文档 →</a>
         </div>
     </div>
     <div class="ed-branch-card">
@@ -26,10 +28,10 @@ web_cta: true
             <h3>macOS 电脑版</h3>
             <span class="ed-version">v0.806</span>
         </div>
-        <p>macOS 桌面端，与 Windows 共用发布记录；使用帮助按 Mac 安装与路径说明。</p>
+        <p>macOS 桌面端：使用帮助、独立安装教程，并与 Windows 共用全部 {{ ed_desktop_count }} 个版本批次。</p>
         <div class="ed-card-links">
-            <a href="{{ site.baseurl }}/macos/">查看更新记录 →</a>
-            <a href="{{ site.baseurl }}/1-resources/#macos">使用帮助</a>
+            <a class="ed-card-main" href="{{ site.baseurl }}/macos/">查看完整文档 →</a>
+            <a href="{{ site.baseurl }}/tutorials/macos-install/">安装教程</a>
         </div>
     </div>
     <div class="ed-branch-card">
@@ -37,10 +39,9 @@ web_cta: true
             <h3>安卓版</h3>
             <span class="ed-version">v0.728</span>
         </div>
-        <p>同一安装包自适应平板与手机；共 4 批版本更新记录。</p>
+        <p>平板和手机共用一个安装包：使用帮助 + {{ ed_android_count }} 个版本批次，按从新到旧排列。</p>
         <div class="ed-card-links">
-            <a href="{{ site.baseurl }}/android/">查看更新记录 →</a>
-            <a href="{{ site.baseurl }}/1-resources/#android">使用帮助</a>
+            <a class="ed-card-main" href="{{ site.baseurl }}/android/">查看完整文档 →</a>
         </div>
     </div>
     <div class="ed-branch-card">
@@ -48,45 +49,17 @@ web_cta: true
             <h3>网页版</h3>
             <span class="ed-version">在线教学演示</span>
         </div>
-        <p>晶体结构、三维分子、元素周期表、知识库，浏览器打开即可使用。</p>
+        <p>晶体结构、三维分子、元素周期表、知识库，浏览器打开即可使用；附使用帮助与版本说明。</p>
         <div class="ed-card-links">
-            <a class="ed-card-web" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
-            <a href="{{ site.baseurl }}/web/">网页版说明</a>
+            <a class="ed-card-main ed-card-web" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+            <a href="{{ site.baseurl }}/web/">网页版文档</a>
         </div>
     </div>
 </div>
 
-<h2 class="ed-section-title" id="updates">全部更新</h2>
-<div class="ed-filters" role="group" aria-label="按分支筛选更新">
-    <button type="button" class="ed-filter-btn is-active" data-filter="all">全部</button>
-    <button type="button" class="ed-filter-btn" data-filter="windows">Windows</button>
-    <button type="button" class="ed-filter-btn" data-filter="macos">macOS</button>
-    <button type="button" class="ed-filter-btn" data-filter="android">安卓</button>
-</div>
-
-<div class="ed-update-list">
-{% assign ed_all_posts = site.posts | sort: 'sort_order' | reverse %}
-{% include ed-post-list.html posts=ed_all_posts %}
-</div>
-
-<script>
-(function () {
-    var buttons = document.querySelectorAll('.ed-filter-btn');
-    var items = document.querySelectorAll('.ed-update-item');
-    function applyFilter(filter) {
-        items.forEach(function (item) {
-            var show = filter === 'all' || (' ' + (item.getAttribute('data-branches') || '') + ' ').indexOf(' ' + filter + ' ') !== -1;
-            item.style.display = show ? '' : 'none';
-            var next = item.nextElementSibling;
-            if (next && next.tagName === 'HR') { next.style.display = show ? '' : 'none'; }
-        });
-    }
-    buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            buttons.forEach(function (b) { b.classList.remove('is-active'); });
-            btn.classList.add('is-active');
-            applyFilter(btn.getAttribute('data-filter'));
-        });
-    });
-})();
-</script>
+<h2 class="ed-section-title">文档怎么看</h2>
+<ul class="ed-about-list">
+    <li><strong>每端一份文档：</strong>使用帮助和版本更新合并在同一页，不再拆成多篇文章。</li>
+    <li><strong>版本从新到旧：</strong>最新版本在最上方，旧版本默认收起，点击版本标题即可展开。</li>
+    <li><strong>独立小教程：</strong>像 macOS 安装教程这类单一主题会单独成页，并从对应端的文档里直接进入。</li>
+</ul>

@@ -1,20 +1,48 @@
 ---
 layout: page
 title: "macOS 电脑版"
-description: "当前版本 v0.806 · 与 Windows 共用发布记录"
+description: "使用帮助与版本更新 · 当前版本 v0.806"
 permalink: /macos/
 header-img: "img/post-bg-desk.jpg"
 ---
 
-<div class="ed-branch-head">
-    <h2>macOS 电脑版更新记录</h2>
-    <p>适用于 macOS 桌面端，当前版本 v0.806。更新记录与 Windows 电脑版共用同一套发布主线，不为 macOS 单独编造版本条目；安装、路径与常见问题请查看 macOS 使用帮助。</p>
-    <div class="ed-actions">
-        <a class="ed-btn" href="{{ site.baseurl }}/1-resources/#macos">macOS 使用帮助</a>
-        <a class="ed-btn" href="{{ site.baseurl }}/#updates">查看全部更新</a>
-        <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+{% assign ed_desktop_releases = site.data.desktop_releases %}
+<div class="ed-post-container ed-doc-page">
+    <div class="ed-branch-head ed-doc-head">
+        <span class="ed-doc-kicker">macOS 电脑版 · 一份完整文档</span>
+        <h2>使用帮助与版本更新</h2>
+        <p>适用于 macOS 桌面端，当前版本 v0.806。更新记录与 Windows 电脑版共用同一套发布主线，下方同样按从新到旧的顺序列出全部 {{ ed_desktop_releases | size }} 个版本批次。</p>
+        <div class="ed-doc-nav">
+            <nav class="ed-doc-tabs" aria-label="本页目录">
+                <a href="#help">使用帮助</a>
+                <a href="#updates">版本更新</a>
+            </nav>
+            <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+        </div>
     </div>
-</div>
 
-{% assign ed_macos_posts = site.tags['macOS'] | sort: 'sort_order' | reverse %}
-{% include ed-post-list.html posts=ed_macos_posts %}
+    <section class="ed-doc-section" id="help" aria-labelledby="help-title">
+        <div class="ed-doc-section-head">
+            <h2 id="help-title">使用帮助</h2>
+            <p>按主题点击展开，查看 macOS 端的入口、路径和操作方法。</p>
+        </div>
+        {% include ed-help-macos.html %}
+    </section>
+
+    <div class="ed-tutorial-callout">
+        <div>
+            <span class="ed-doc-kicker">独立教程</span>
+            <h3>macOS 安装与首次打开</h3>
+            <p>从打开 EduDesk.app、处理首次拦截到完成登录，单独整理成一篇短教程。</p>
+        </div>
+        <a class="ed-btn" href="{{ site.baseurl }}/tutorials/macos-install/">查看安装教程 →</a>
+    </div>
+
+    <section class="ed-doc-section" id="updates" aria-labelledby="updates-title">
+        <div class="ed-doc-section-head">
+            <h2 id="updates-title">版本更新</h2>
+            <p>与 Windows 电脑版共用发布记录，最新版本在最上方，点击版本标题展开全文。</p>
+        </div>
+        {% include ed-release-list.html releases=ed_desktop_releases %}
+    </section>
+</div>

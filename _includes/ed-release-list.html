@@ -1,0 +1,50 @@
+{% assign ed_releases = include.releases %}
+<nav class="ed-release-jump" aria-label="版本目录">
+    <span class="ed-release-jump-label">版本目录</span>
+    {% for release in ed_releases %}
+    <a href="#release-{{ release.id }}">{{ release.version }}</a>
+    {% endfor %}
+</nav>
+
+<div class="ed-release-toolbar">
+    <span>共 {{ ed_releases | size }} 个版本批次，按时间从新到旧排列</span>
+    <span class="ed-release-tools">
+        <button type="button" class="ed-release-tool" data-release-toggle="open">展开全部</button>
+        <button type="button" class="ed-release-tool" data-release-toggle="closed">收起全部</button>
+    </span>
+</div>
+
+<div class="ed-releases">
+{% for release in ed_releases %}
+<details class="ed-release" id="release-{{ release.id }}"{% if forloop.first %} open{% endif %}>
+    <summary class="ed-release-summary">
+        <span class="ed-release-heading">
+            <span class="ed-release-title">{{ release.title }}</span>
+            <span class="ed-release-date">发布日期：{{ release.release_date }}</span>
+        </span>
+        <span class="ed-release-tags">
+            {% for tag in release.tags %}
+                {% assign tag_class = 'default' %}
+                {% if tag == '新增' %}{% assign tag_class = 'added' %}
+                {% elsif tag == '优化' %}{% assign tag_class = 'improved' %}
+                {% elsif tag == '修复' %}{% assign tag_class = 'fixed' %}
+                {% elsif tag == '移除' %}{% assign tag_class = 'removed' %}
+                {% endif %}
+                <span class="ed-tag ed-tag-{{ tag_class }}">{{ tag }}</span>
+            {% endfor %}
+        </span>
+        <span class="ed-release-blurb">一句话摘要：{{ release.summary }}</span>
+    </summary>
+    <div class="ed-release-body">
+        {% for section in release.sections %}
+        <h3 class="ed-release-cat">{{ section.name }}</h3>
+        <ul class="ed-release-items">
+            {% for line in section.items %}
+            <li>{{ line }}</li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </div>
+</details>
+{% endfor %}
+</div>

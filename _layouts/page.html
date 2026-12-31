@@ -34,61 +34,9 @@ layout: default
 
 <!-- Main Content -->
 <div class="container">
-	<div class="row">
-        {% if site.sidebar == false %}
-<!-- NO SIDEBAR -->
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 postlist-container">
-                {{ content }}
-            </div>
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 sidebar-container">
-                {% if site.featured-tags %}
-                <section>
-                    <h5><a href="{{ '/2-tags/' | prepend: site.baseurl }}">更新标签</a></h5>
-                    <div class="tags">
-                        {% for tag in site.tags %}
-                            {% if tag[1].size > site.featured-condition-size %}
-                                <a href="{{ site.baseurl }}/2-tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">{{ tag[0] }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </div>
-                </section>
-                {% endif %}
-            </div>
-        {% else %}
-
-<!-- USE SIDEBAR -->
-            <div class="col-lg-8 col-lg-offset-1 col-md-8 col-md-offset-1 col-sm-12 col-xs-12 postlist-container">
-                {{ content }}
-            </div>
-            <div class="col-lg-3 col-lg-offset-0 col-md-3 col-md-offset-0 col-sm-12 col-xs-12 sidebar-container">
-                <!-- Featured Tags -->
-                {% if site.featured-tags %}
-                <section>
-                    <hr class="hidden-sm hidden-xs">
-                    <h5><a href="{{ '/2-tags/' | prepend: site.baseurl }}">更新标签</a></h5>
-                    <div class="tags">
-                        {% for tag in site.tags %}
-                            {% if tag[1].size > site.featured-condition-size %}
-                                <a href="{{ site.baseurl }}/2-tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">{{ tag[0] }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </div>
-                </section>
-                {% endif %}
-
-                <!-- Short About -->
-                <section class="visible-md visible-lg">
-                    <hr><h5><a href="{{ '/3-about/' | prepend: site.baseurl }}">关于 EduDesk</a></h5>
-                    <div class="short-about">
-                        {% if site.sidebar-about-description %}
-                            <p>{{ site.sidebar-about-description }}</p>
-                        {% endif %}
-                        <p style="margin-top: 10px;">
-                            <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
-                        </p>
-                    </div>
-                </section>
-            </div>
-        {% endif %}
-	</div>
+    <div class="row">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 postlist-container">
+            {{ content }}
+        </div>
+    </div>
 </div>

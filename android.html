@@ -1,20 +1,39 @@
 ---
 layout: page
 title: "安卓版"
-description: "当前版本 v0.728 · 平板 + 手机"
+description: "使用帮助与版本更新 · 当前版本 v0.728 · 平板 + 手机"
 permalink: /android/
 header-img: "img/post-bg-desk.jpg"
 ---
 
-<div class="ed-branch-head">
-    <h2>安卓版更新记录</h2>
-    <p>适用于平板与手机，当前版本 v0.728；同一安装包会自动适配平板和手机界面。以下为 4 批更新记录，按时间从新到旧排列。</p>
-    <div class="ed-actions">
-        <a class="ed-btn" href="{{ site.baseurl }}/1-resources/#android">安卓版使用帮助</a>
-        <a class="ed-btn" href="{{ site.baseurl }}/#updates">查看全部更新</a>
-        <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+{% assign ed_android_releases = site.data.android_releases %}
+<div class="ed-post-container ed-doc-page">
+    <div class="ed-branch-head ed-doc-head">
+        <span class="ed-doc-kicker">安卓版 · 一份完整文档</span>
+        <h2>使用帮助与版本更新</h2>
+        <p>适用于平板与手机，当前版本 v0.728；同一安装包会自动适配平板和手机界面。上方是使用帮助，下方按从新到旧的顺序列出全部 {{ ed_android_releases | size }} 个版本批次。</p>
+        <div class="ed-doc-nav">
+            <nav class="ed-doc-tabs" aria-label="本页目录">
+                <a href="#help">使用帮助</a>
+                <a href="#updates">版本更新</a>
+            </nav>
+            <a class="ed-btn ed-btn-primary" href="https://beyose.github.io/edudesk-web/" target="_blank" rel="noopener">打开网页版 →</a>
+        </div>
     </div>
-</div>
 
-{% assign ed_android_posts = site.tags['安卓'] | sort: 'sort_order' | reverse %}
-{% include ed-post-list.html posts=ed_android_posts %}
+    <section class="ed-doc-section" id="help" aria-labelledby="help-title">
+        <div class="ed-doc-section-head">
+            <h2 id="help-title">使用帮助</h2>
+            <p>按主题点击展开，查看平板与手机上的入口和操作方法。</p>
+        </div>
+        {% include ed-help-android.html %}
+    </section>
+
+    <section class="ed-doc-section" id="updates" aria-labelledby="updates-title">
+        <div class="ed-doc-section-head">
+            <h2 id="updates-title">版本更新</h2>
+            <p>最新版本在最上方，每个批次包含一句话摘要、更新分类和完整条目。</p>
+        </div>
+        {% include ed-release-list.html releases=ed_android_releases %}
+    </section>
+</div>

@@ -205,7 +205,8 @@
   color: var(--ed-primary-dark);
   text-decoration: underline;
 }
-.ed-card-links a.ed-card-web {
+.ed-card-links a.ed-card-web,
+.ed-card-links a.ed-card-main {
   color: #fff !important;
   background: var(--ed-primary);
   padding: 5px 12px;
@@ -213,7 +214,9 @@
   text-decoration: none !important;
 }
 .ed-card-links a.ed-card-web:hover,
-.ed-card-links a.ed-card-web:focus {
+.ed-card-links a.ed-card-web:focus,
+.ed-card-links a.ed-card-main:hover,
+.ed-card-links a.ed-card-main:focus {
   background: var(--ed-primary-dark);
 }
 
@@ -523,5 +526,391 @@
   .ed-help-topic > ul {
     padding-left: 26px;
     padding-right: 14px;
+  }
+}
+
+/* Unified per-platform docs: help + release history in one page */
+.ed-doc-page {
+  padding-bottom: 28px;
+}
+.ed-doc-head {
+  padding: 22px 24px 20px;
+  background: linear-gradient(135deg, #f4f7fd 0%, #fbfcff 100%);
+}
+.ed-doc-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--ed-primary);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.ed-doc-head h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  line-height: 1.4;
+}
+.ed-doc-head p {
+  margin: 0 0 14px;
+}
+.ed-doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ed-doc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #dbe5fb;
+  border-radius: 999px;
+  background: #fff;
+}
+.ed-doc-tabs a {
+  display: inline-block;
+  padding: 6px 15px;
+  border-radius: 999px;
+  color: #3159a8;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.ed-doc-tabs a:hover,
+.ed-doc-tabs a:focus {
+  background: #eef3ff;
+  color: var(--ed-primary-dark);
+}
+.ed-doc-section {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ed-line);
+  scroll-margin-top: 76px;
+}
+.ed-doc-section-head {
+  margin-bottom: 12px;
+}
+.ed-doc-section-head h2 {
+  margin: 0 0 4px;
+  color: var(--ed-ink);
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.ed-doc-section-head p {
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.ed-doc-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.ed-doc-list li {
+  margin: 6px 0;
+}
+
+/* Version jump list + expand/collapse toolbar */
+.ed-release-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+.ed-release-jump-label {
+  margin-right: 2px;
+  color: var(--ed-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ed-release-jump a {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid #d8e1f2;
+  border-radius: 999px;
+  background: #fff;
+  color: #3159a8;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.ed-release-jump a:hover,
+.ed-release-jump a:focus {
+  border-color: #aebfe4;
+  background: var(--ed-soft);
+  color: var(--ed-primary-dark);
+}
+.ed-release-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 10px 0 6px;
+  color: var(--ed-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ed-release-tool {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ed-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.ed-release-tool:hover,
+.ed-release-tool:focus {
+  color: var(--ed-primary-dark);
+  text-decoration: underline;
+}
+
+/* Each version batch is a collapsible section inside the single platform doc */
+.ed-release {
+  margin: 12px 0;
+  border: 1px solid var(--ed-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(35, 48, 67, 0.04);
+  overflow: hidden;
+  scroll-margin-top: 78px;
+}
+.ed-release > summary {
+  position: relative;
+  display: block;
+  padding: 18px 22px 16px 50px;
+  cursor: pointer;
+  list-style: none;
+}
+.ed-release > summary::-webkit-details-marker {
+  display: none;
+}
+.ed-release > summary::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 25px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ed-primary);
+  border-bottom: 2px solid var(--ed-primary);
+  transform: rotate(-45deg);
+  transition: transform .15s ease;
+}
+.ed-release[open] > summary::before {
+  transform: rotate(45deg);
+}
+.ed-release[open] > summary {
+  background: #f8faff;
+  border-bottom: 1px solid var(--ed-line);
+}
+.ed-release-summary:hover .ed-release-title,
+.ed-release-summary:focus .ed-release-title {
+  color: var(--ed-primary-dark);
+}
+.ed-release-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 7px;
+}
+.ed-release-title {
+  color: var(--ed-ink);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.ed-release-date {
+  color: var(--ed-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ed-release-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.ed-release-blurb {
+  display: block;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.ed-tag-added { background: #eef3ff; color: #3159a8; }
+.ed-tag-improved { background: #e9f7f1; color: #167257; }
+.ed-tag-fixed { background: #fff2e5; color: #a34a13; }
+.ed-tag-removed { background: #f1f2f5; color: #555e6d; }
+.ed-tag-default { background: #eef3ff; color: #3159a8; }
+.ed-release-body {
+  padding: 4px 22px 20px;
+}
+.ed-release-cat {
+  margin: 16px 0 6px;
+  color: var(--ed-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.ed-release-cat:first-child {
+  margin-top: 12px;
+}
+.ed-release-items {
+  margin: 0;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.ed-release-items li {
+  margin: 4px 0;
+}
+
+/* Standalone tutorial callout and tutorial page */
+.ed-tutorial-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 20px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--ed-line);
+  border-radius: 14px;
+  background: var(--ed-soft);
+}
+.ed-tutorial-callout h3 {
+  margin: 0 0 4px;
+  color: var(--ed-ink);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.ed-tutorial-callout p {
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ed-tutorial-callout .ed-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.ed-back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--ed-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.ed-back-link:hover,
+.ed-back-link:focus {
+  color: var(--ed-primary-dark);
+  text-decoration: underline !important;
+}
+.ed-tutorial-steps {
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: ed-step;
+}
+.ed-tutorial-steps > li {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 16px 18px 16px 54px;
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  background: #fff;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.85;
+  counter-increment: ed-step;
+}
+.ed-tutorial-steps > li::before {
+  content: counter(ed-step);
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ed-primary);
+  color: #fff;
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+.ed-tutorial-steps strong {
+  color: var(--ed-ink);
+}
+.ed-tutorial-note {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--ed-primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--ed-soft);
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media only screen and (max-width: 767px) {
+  .ed-doc-head {
+    padding: 18px 16px 16px;
+  }
+  .ed-doc-head h2 {
+    font-size: 22px;
+  }
+  .ed-doc-nav {
+    align-items: flex-start;
+  }
+  .ed-doc-section-head h2 {
+    font-size: 21px;
+  }
+  .ed-release > summary {
+    padding: 16px 16px 14px 40px;
+  }
+  .ed-release > summary::before {
+    left: 16px;
+    top: 22px;
+  }
+  .ed-release-title {
+    font-size: 16px;
+  }
+  .ed-release-body {
+    padding: 2px 16px 18px;
+  }
+  .ed-release-items {
+    padding-left: 18px;
+  }
+  .ed-tutorial-callout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .ed-tutorial-callout .ed-btn {
+    white-space: normal;
+  }
+  .ed-tutorial-steps > li {
+    padding: 14px 14px 14px 48px;
+  }
+  .ed-tutorial-steps > li::before {
+    left: 14px;
+    top: 14px;
   }
 }

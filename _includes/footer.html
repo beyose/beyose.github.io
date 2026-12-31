@@ -48,6 +48,35 @@
     }
 </script>
 
+<!-- Merged docs: expand/collapse releases and open deep-linked version -->
+<script type="text/javascript">
+(function () {
+    document.querySelectorAll('[data-release-toggle]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var scope = button.closest('.ed-doc-section') || document;
+            var shouldOpen = button.getAttribute('data-release-toggle') === 'open';
+            scope.querySelectorAll('.ed-release').forEach(function (item) {
+                item.open = shouldOpen;
+            });
+        });
+    });
+
+    function openLinkedRelease() {
+        if (!location.hash) { return; }
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target && target.tagName === 'DETAILS') {
+            target.open = true;
+        }
+    }
+    window.addEventListener('hashchange', openLinkedRelease);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', openLinkedRelease);
+    } else {
+        openLinkedRelease();
+    }
+})();
+</script>
+
 <!-- Side Catalog -->
 {% if page.catalog %}
 <script type="text/javascript">
