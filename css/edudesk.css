@@ -73,6 +73,10 @@
   word-break: keep-all;
 }
 
+.intro-header .site-heading h1 {
+  word-break: keep-all;
+  text-wrap: balance;
+}
 .intro-header .site-heading .subheading {
   word-break: keep-all;
 }
@@ -495,6 +499,10 @@
   }
   .ed-web-banner-text h2 {
     font-size: 20px;
+  }
+  .intro-header .site-heading h1 {
+    font-size: 40px;
+    line-height: 1.25;
   }
   .intro-header .site-heading .subheading {
     font-size: 16px;
